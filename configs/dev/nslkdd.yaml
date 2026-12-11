@@ -1,0 +1,25 @@
+# DEVELOPMENT dataset (NSL-KDD). Used only to design the method and freeze its
+# defaults before the evaluation datasets are run. Never reported as a result.
+base: ../base.yaml
+name: DEV_nslkdd
+results_dir: results_dev
+cache_dir: cache_dev
+data:
+  name: nslkdd
+  # KDDTrain+.txt and KDDTest+.txt, e.g. from https://github.com/defcom17/NSL_KDD
+  path: data/nslkdd
+  conflict_policy: drop
+  families:
+    BENIGN: [BENIGN]
+    DoS: [back, land, neptune, pod, smurf, teardrop, apache2, mailbomb, processtable, udpstorm]
+    Probe: [ipsweep, nmap, portsweep, satan, mscan, saint]
+    R2L: [ftp_write, guess_passwd, imap, multihop, phf, spy, warezclient, warezmaster, sendmail,
+          named, snmpgetattack, snmpguess, xlock, xsnoop, worm]
+    U2R: [buffer_overflow, loadmodule, perl, rootkit, httptunnel, ps, sqlattack, xterm]
+  exclude_families: []
+  drop_columns: []
+  drop_patterns: []
+split: {min_family_size: 100}
+fewshot: {enabled: false}
+tables:
+  banner: "DEVELOPMENT DATASET (NSL-KDD). Used to design the method. Not a reported result."

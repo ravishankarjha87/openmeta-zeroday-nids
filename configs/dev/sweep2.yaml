@@ -1,0 +1,12 @@
+base: nslkdd.yaml
+name: DEV_sweep2
+seeds: [0, 1, 2]
+openmeta_variants:
+  OM_hyb: {score: [knn, rec, raw]}
+  OM_hyb2: {score: [knn, raw]}
+  OM_noPU_hyb: {pseudo_unknown: false, score: [knn, rec, raw]}
+  OM_k20: {k_shot: 20}
+  OM_rec3: {lambda_rec: 3.0}
+  OM_unk2_hyb: {n_unknown: 2, score: [knn, rec, raw]}
+detection:
+  methods: [OM_hyb, OM_hyb2, OM_noPU_hyb, OM_k20, OM_k20-kNN, OM_rec3, OM_rec3-kNN, OM_unk2_hyb]

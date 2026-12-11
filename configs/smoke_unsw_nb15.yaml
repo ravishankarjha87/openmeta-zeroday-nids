@@ -1,0 +1,20 @@
+# SMOKE TEST on synthetic data: checks that the code runs. Not a result.
+base: unsw_nb15.yaml
+name: SMOKE_unsw_nb15
+results_dir: results_smoke
+cache_dir: cache_smoke
+seeds: [0, 1]
+data: {path: data_synthetic/unsw_nb15}
+split: {min_family_size: 100}
+models:
+  mlp: {epochs: 3}
+  ae: {epochs: 3}
+  protonet: {episodes: 150}
+  openmeta: {episodes: 200}
+  siamese: {epochs: 3, pairs_per_class: 200}
+  rf: {n_estimators: 50}
+  iforest: {n_estimators: 50}
+  ocsvm: {max_train: 2000}
+fewshot: {episodes: 600, metaval_episodes: 50}
+tables:
+  banner: "SMOKE TEST ON SYNTHETIC DATA. These numbers are not results and must not be reported."

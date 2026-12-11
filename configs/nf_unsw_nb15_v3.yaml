@@ -1,0 +1,25 @@
+# Within-dataset LOFO benchmark: NF-UNSW-NB15-v3 (NetFlow v3, UQ).
+# Convert the CSV once with scripts/netflow_to_parquet.py and point `path` at the parquet.
+base: base.yaml
+name: nf_unsw_nb15_v3
+data:
+  name: netflow
+  path: data/netflow/NF-UNSW-NB15-v3.parquet
+  conflict_policy: drop
+  # Case-insensitive regexes on the Attack column (anchored, one family per label).
+  # Labels matching nothing are listed under rows_unmapped_label in data_report.json.
+  family_patterns:
+    Exploits: ["^exploits$"]
+    Fuzzers: ["^fuzzers$"]
+    Generic: ["^generic$"]
+    Reconnaissance: ["^reconnaissance$"]
+    DoS: ["^dos$"]
+    Analysis: ["^analysis$"]
+    Backdoor: ["^backdoors?$"]
+    Shellcode: ["^shellcode$"]
+    Worms: ["^worms$"]        # likely < min_family_size after dedup: kept as known, never held out
+  exclude_families: []
+  # TTLs fingerprint hosts in UNSW-NB15 (same reason sttl/dttl are dropped in the CSV version);
+  # DNS_QUERY_ID is a random transaction id
+  drop_columns: [MIN_TTL, MAX_TTL, DNS_QUERY_ID]
+  drop_patterns: []

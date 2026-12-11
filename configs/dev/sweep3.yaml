@@ -1,0 +1,9 @@
+base: nslkdd.yaml
+name: DEV_sweep3
+seeds: [0, 1, 2]
+openmeta_variants:
+  OM_noRec_noPU: {lambda_rec: 0.0, pseudo_unknown: false, score: [knn]}
+  OM_noRec_open3: {lambda_rec: 0.0, lambda_open: 3.0, score: [knn]}
+  OM_noRec_l2: {lambda_rec: 0.0, l2: true, tau: 0.1, score: [knn]}
+detection:
+  methods: [ProtoNet-noReLU, OM_noRec_noPU, OM_noRec_open3, OM_noRec_l2]

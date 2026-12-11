@@ -1,0 +1,4 @@
+base: nslkdd.yaml
+name: DEV_om_quick
+detection:
+  methods: [OpenMeta, OpenMeta-kNN, OpenMeta-Maha, OpenMeta-Rec]

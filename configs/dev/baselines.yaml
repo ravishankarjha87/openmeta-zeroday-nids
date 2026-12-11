@@ -1,0 +1,5 @@
+base: nslkdd.yaml
+name: DEV_baselines
+seeds: [0, 1, 2]
+detection:
+  methods: [MSP-RF, MSP, Energy, Mahalanobis, kNN, kNN-raw, IsolationForest, Autoencoder, ProtoNet, Fusion(AE+Maha), Fusion(AE+kNN-raw)]

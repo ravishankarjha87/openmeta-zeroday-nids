@@ -1,0 +1,21 @@
+# SMOKE TEST on synthetic data: checks that the code runs. Not a result.
+base: netflow_cross.yaml
+name: SMOKE_netflow_cross
+results_dir: results_smoke
+seeds: [0]
+data:
+  files:
+    NF-A: data_synthetic/netflow/NF-A.csv
+    NF-B: data_synthetic/netflow/NF-B.csv
+  pairs: [[NF-A, NF-B]]
+models:
+  mlp: {epochs: 3}
+  ae: {epochs: 3}
+  protonet: {episodes: 150}
+  openmeta: {episodes: 200}
+  siamese: {epochs: 3, pairs_per_class: 200}
+  rf: {n_estimators: 50}
+  iforest: {n_estimators: 50}
+  ocsvm: {max_train: 2000}
+tables:
+  banner: "SMOKE TEST ON SYNTHETIC DATA. These numbers are not results and must not be reported."

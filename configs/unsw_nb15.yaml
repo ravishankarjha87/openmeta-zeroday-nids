@@ -1,0 +1,26 @@
+base: base.yaml
+name: unsw_nb15
+data:
+  name: unsw_nb15
+  # Either the official partition (UNSW_NB15_training-set.csv + UNSW_NB15_testing-set.csv)
+  # or the four raw files UNSW-NB15_1..4.csv. They are concatenated, cleaned and re-split
+  # by family; the official train/test partition is not used.
+  path: data/unsw_nb15
+  glob: "UNSW_NB15_*-set.csv"   # or "UNSW-NB15_[1-4].csv" for the raw files; never both
+  conflict_policy: drop
+  families:
+    BENIGN: [BENIGN]
+    Fuzzers: [Fuzzers]
+    Analysis: [Analysis]
+    Backdoor: [Backdoor]
+    DoS: [DoS]
+    Exploits: [Exploits]
+    Generic: [Generic]
+    Reconnaissance: [Reconnaissance]
+    Shellcode: [Shellcode]
+    Worms: [Worms]
+  exclude_families: []
+  # TTL fields act as host fingerprints in UNSW-NB15 (attackers and victims have
+  # distinct TTLs), and stcpb/dtcpb are random TCP initial sequence numbers.
+  drop_columns: [sttl, dttl, ct_state_ttl, stcpb, dtcpb]
+  drop_patterns: []

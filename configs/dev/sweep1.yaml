@@ -1,0 +1,14 @@
+base: nslkdd.yaml
+name: DEV_sweep1
+seeds: [0, 1, 2]
+openmeta_variants:
+  OM_knnonly: {score: [knn]}
+  OM_noPU: {pseudo_unknown: false}
+  OM_noRec: {lambda_rec: 0.0, score: [knn]}
+  OM_relu: {final_relu: true}
+  OM_unk2: {n_unknown: 2}
+  OM_proto: {open_score: proto}
+  OM_open3: {lambda_open: 3.0}
+  OM_knnmaha: {score: [knn, maha]}
+detection:
+  methods: [OpenMeta, OpenMeta-kNN, OpenMeta-Maha, OpenMeta-Rec, OM_knnonly, OM_noPU, OM_noPU-kNN, OM_noRec, OM_relu, OM_relu-kNN, OM_unk2, OM_unk2-kNN, OM_proto, OM_open3, OM_open3-kNN, OM_knnmaha]

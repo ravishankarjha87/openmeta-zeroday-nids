@@ -1,0 +1,21 @@
+# Third within-dataset LOFO benchmark: NF-CICIDS2018-v3 (NetFlow v3, UQ).
+# Use the parquet made by scripts/netflow_to_parquet.py, not the 4.2 GB CSV.
+base: base.yaml
+name: nf_cicids2018_v3
+data:
+  name: netflow
+  path: data/netflow/NF-CICIDS2018-v3.parquet
+  conflict_policy: drop
+  # Families are matched by case-insensitive regex on the Attack column. Labels that
+  # match nothing are listed under rows_unmapped_label in data_report.json; check it.
+  # Whole families are held out together (DDoS with DoS; web brute force with web attacks).
+  family_patterns:
+    DoS: ["^dos", "^ddos"]
+    BruteForce: ["ftp-brute", "ssh-brute"]
+    WebAttack: ["web", "xss", "sql"]
+    Bot: ["^bot"]
+    Infiltration: ["infilt"]
+  exclude_families: []
+  # TTLs fingerprint hosts; DNS_QUERY_ID is a random transaction id
+  drop_columns: [MIN_TTL, MAX_TTL, DNS_QUERY_ID]
+  drop_patterns: []

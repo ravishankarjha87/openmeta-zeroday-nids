@@ -1,0 +1,24 @@
+base: base.yaml
+name: cicids2017_engelen
+data:
+  name: cicids2017
+  path: data/cicids2017_engelen     # the 5 *-WorkingHours.csv files from dataset.zip
+  glob: "*.csv"
+  attempted_policy: drop            # drop | benign | keep  ('X - Attempted' flows)
+  conflict_policy: drop
+  # Whole families are held out together (DDoS goes with DoS to avoid the variant trap).
+  families:
+    BENIGN: [BENIGN]
+    DoS: [DoS Hulk, DoS GoldenEye, DoS slowloris, DoS Slowhttptest, DDoS]
+    PortScan: [PortScan]
+    BruteForce: [FTP-Patator, SSH-Patator]
+    WebAttack: [Web Attack - Brute Force, Web Attack - XSS, Web Attack - Sql Injection]
+    Bot: [Bot]
+    Infiltration: [Infiltration]
+    Heartbleed: [Heartbleed]
+  exclude_families: [Heartbleed]    # 11 flows: too small to train on or hold out
+  # Engelen et al. fixed the Active/Idle bug, but these are dropped by default so the
+  # feature set matches the in-house data extracted with the old CICFlowMeter.
+  # Set to [] for the ablation.
+  drop_patterns: ["^Active ", "^Idle "]
+  drop_columns: []

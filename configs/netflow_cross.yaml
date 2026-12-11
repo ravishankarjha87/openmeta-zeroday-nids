@@ -1,0 +1,20 @@
+# SECONDARY: cross-dataset stress test on the harmonised NetFlow v2 sets (UQ NIDS).
+base: base.yaml
+name: netflow_cross
+seeds: [0, 1, 2, 3, 4]
+data:
+  files:
+    # parquet files from scripts/netflow_to_parquet.py (CSV also works for small files)
+    NF-UNSW-NB15-v3: data/netflow/NF-UNSW-NB15-v3.parquet
+    NF-CICIDS2018-v3: data/netflow/NF-CICIDS2018-v3.parquet
+    NF-ToN-IoT-v3: data/netflow/NF-ToN-IoT-v3.parquet
+  pairs:   # [source, target]; only datasets named here are loaded
+    - [NF-UNSW-NB15-v3, NF-CICIDS2018-v3]
+    - [NF-CICIDS2018-v3, NF-UNSW-NB15-v3]
+  conflict_policy: drop
+  # TTLs fingerprint hosts; DNS_QUERY_ID is a random transaction id
+  drop_columns: [MIN_TTL, MAX_TTL, DNS_QUERY_ID]
+  drop_patterns: []
+detection:
+  methods: [MSP-RF, MSP, Energy, Mahalanobis, kNN, kNN-raw, IsolationForest, OCSVM, Autoencoder, ProtoNet, Siamese,
+            Fusion(AE+kNN-raw), OpenMeta, OpenMeta-kNN, OpenMeta-noPU]

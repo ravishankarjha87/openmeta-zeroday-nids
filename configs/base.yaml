@@ -1,0 +1,98 @@
+# Shared defaults. Dataset configs set `base: base.yaml` and override.
+results_dir: results
+cache_dir: cache
+seeds: [0, 1, 2, 3, 4]
+
+split:
+  min_family_size: 200        # families smaller than this are never held out
+  use_meta_val_family: true   # class-disjoint family V for hyperparameter choice
+  train_frac: 0.6             # of KNOWN classes; val = 0.2; test = rest
+  val_frac: 0.2
+  caps:                       # compute caps, applied per class AFTER splitting
+    train_benign: 50000
+    train_per_class: 10000
+    val_benign: 20000
+    val_per_class: 5000
+    test_benign: 30000
+    test_per_class: 5000
+    novel: 20000
+    meta_val: 10000
+
+preprocess:
+  log_transform: true         # signed log1p before standardising
+  max_categories: 20          # one-hot vocabulary size (fit on train)
+  clip: 10.0
+
+detection:
+  alpha: 0.05                 # target false-alarm rate on KNOWN validation traffic
+  energy_T: 1.0
+  conformal_alphas: [0.01, 0.05]   # benign-calibrated conformal thresholds (cf1_*, cf5_*)
+  methods: [MSP-RF, MSP, Energy, Mahalanobis, kNN, kNN-raw, IsolationForest, OCSVM, Autoencoder,
+            ProtoNet, ProtoNet-noReLU, Siamese,
+            Fusion(AE+Maha), Fusion(AE+kNN-raw),
+            OpenMeta, OpenMeta-kNN, OpenMeta-Maha, OpenMeta-Rec,
+            OpenMeta-noPU, OpenMeta-noRec, OpenMeta-ReLU,
+            DeepSVDD, OpenMax]           # added for reviewer point C4 (scripts/add_baselines.py)
+
+models:
+  mlp:      {epochs: 20, batch_size: 512, lr: 0.001, emb: 128}
+  rf:       {n_estimators: 200}
+  knn:      {bank_size: 20000, k_grid: [1, 5, 10, 20, 50, 100], k_default: 50}
+  iforest:  {n_estimators: 200, max_samples: 256}
+  ocsvm:    {nu: 0.05, gamma: scale, max_train: 10000}
+  ae:       {epochs: 30, batch_size: 512, lr: 0.001, bottleneck: 16}
+  # Deep SVDD (Ruff et al. 2018): bias-free version of the AE above, AE pretraining, one-class loss.
+  # OpenMax (Bendale & Boult 2016): on the shared MLP, paper defaults tail=20, alpha_rank=10.
+  # Both fixed a priori, nothing tuned on any family.
+  deepsvdd: {pretrain_epochs: 30, epochs: 30, batch_size: 512, lr: 0.001, wd: 0.000001, rep: 16, eps: 0.1}
+  openmax:  {tail: 20, alpha_rank: 10}
+  protonet: {episodes: 1000, n_way: 5, k_shot: 5, n_query: 10, lr: 0.001, emb: 128, final_relu: true}
+  # Proposed method. Defaults fixed on the NSL-KDD development dataset (see configs/dev/),
+  # except final_relu: false, prompted by the earlier ProtoNet's flat few-shot results on
+  # NF-CICIDS2018-v3 (see paper, Sections 4 and 8). Only k is chosen per fold, on family V.
+  openmeta:
+    episodes: 2000
+    n_way: 6
+    n_unknown: 1
+    k_shot: 5
+    n_query: 20
+    emb: 64
+    hidden: [512, 256, 128]
+    dropout: 0.1
+    lr: 0.001
+    wd: 0.00001
+    tau: 1.0
+    margin: 1.0
+    lambda_open: 1.0
+    lambda_rec: 1.0
+    final_relu: false
+    l2: false
+    pseudo_unknown: true
+    open_score: support
+    score: [knn, raw]          # hybrid: learned-space kNN + input-space kNN (Fisher fusion)
+    bank_size: 20000
+    k_grid: [1, 5, 10, 20, 50, 100]
+    k_default: 10
+  siamese:  {epochs: 30, pairs_per_class: 500, batch_size: 512, margin: 1.0, lr: 0.001, emb: 128, final_relu: true}
+
+# Ablations of the proposed method (each trains its own encoder). OpenMeta-kNN
+# (learned space only, no raw kNN) and kNN-raw (no learned space) come for free.
+openmeta_variants:
+  OpenMeta-noPU: {pseudo_unknown: false}   # no pseudo-unknown episodes (plain episodic + rec)
+  OpenMeta-noRec: {lambda_rec: 0.0}        # no reconstruction term
+  OpenMeta-ReLU: {final_relu: true}        # notebook's ReLU before the embedding (collapse)
+
+fewshot:
+  enabled: true
+  shots: [1, 5, 10]
+  n_way: 5                    # held-out family + BENIGN + 3 known attack families
+  n_query: 15
+  episodes: 600
+  metaval_episodes: 200
+  siamese_k_grid: [1, 3, 5, 7, 10]
+  methods: [OpenMeta, OpenMeta-1NN, ProtoNet, ProtoNet-noReLU, Siamese-kNN, SimpleShot, ProtoNet-raw, kNN-raw, LogReg-raw]
+
+tables:
+  reference_method: OpenMeta
+  fewshot_reference: OpenMeta
+  banner: ""
