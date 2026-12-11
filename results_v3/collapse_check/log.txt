@@ -1,0 +1,101 @@
+zdbench v3 | collapse check | output folder: <benchmark>/results_v3/collapse_check | 2026-12-07 18:07:45 | torch device cuda
+  cicids2017_engelen   Bot             OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 20.98 unique=20000
+  cicids2017_engelen   Bot             OpenMeta-ReLU    dim= 64 dead=  1 (0.02) eff_rank= 28.66 unique=19999
+  cicids2017_engelen   Bot             ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 13.27 unique=19989
+  cicids2017_engelen   Bot             ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.91 unique=19994
+[done] cicids2017_engelen Bot in 27s
+  cicids2017_engelen   BruteForce      OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 20.85 unique=19999
+  cicids2017_engelen   BruteForce      OpenMeta-ReLU    dim= 64 dead=  1 (0.02) eff_rank= 28.59 unique=19998
+  cicids2017_engelen   BruteForce      ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 13.19 unique=19993
+  cicids2017_engelen   BruteForce      ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.97 unique=19996
+[done] cicids2017_engelen BruteForce in 27s
+  cicids2017_engelen   DoS             OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 25.92 unique=20000
+  cicids2017_engelen   DoS             OpenMeta-ReLU    dim= 64 dead= 29 (0.45) eff_rank= 12.88 unique=20000
+  cicids2017_engelen   DoS             ProtoNet         dim=128 dead=  1 (0.01) eff_rank= 15.04 unique=20000
+  cicids2017_engelen   DoS             ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.40 unique=20000
+[done] cicids2017_engelen DoS in 27s
+  cicids2017_engelen   PortScan        OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 21.72 unique=20000
+  cicids2017_engelen   PortScan        OpenMeta-ReLU    dim= 64 dead=  0 (0.00) eff_rank= 28.24 unique=19999
+  cicids2017_engelen   PortScan        ProtoNet         dim=128 dead=  5 (0.04) eff_rank= 19.73 unique=19994
+  cicids2017_engelen   PortScan        ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  7.76 unique=19999
+[done] cicids2017_engelen PortScan in 27s
+  nf_cicids2018_v3     Bot             OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 24.93 unique=20000
+  nf_cicids2018_v3     Bot             OpenMeta-ReLU    dim= 64 dead= 42 (0.66) eff_rank=  8.69 unique=19998
+  nf_cicids2018_v3     Bot             ProtoNet         dim=128 dead=  6 (0.05) eff_rank=  8.67 unique=19960
+  nf_cicids2018_v3     Bot             ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.64 unique=20000
+[done] nf_cicids2018_v3 Bot in 24s
+  nf_cicids2018_v3     BruteForce      OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 23.22 unique=20000
+  nf_cicids2018_v3     BruteForce      OpenMeta-ReLU    dim= 64 dead= 42 (0.66) eff_rank=  8.83 unique=19999
+  nf_cicids2018_v3     BruteForce      ProtoNet         dim=128 dead=  6 (0.05) eff_rank=  8.88 unique=19979
+  nf_cicids2018_v3     BruteForce      ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.73 unique=20000
+[done] nf_cicids2018_v3 BruteForce in 25s
+  nf_cicids2018_v3     DoS             OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 30.38 unique=20000
+  nf_cicids2018_v3     DoS             OpenMeta-ReLU    dim= 64 dead= 33 (0.52) eff_rank=  6.23 unique=20000
+  nf_cicids2018_v3     DoS             ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 10.06 unique=19988
+  nf_cicids2018_v3     DoS             ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  5.26 unique=19998
+[done] nf_cicids2018_v3 DoS in 25s
+  nf_cicids2018_v3     Infiltration    OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 21.94 unique=20000
+  nf_cicids2018_v3     Infiltration    OpenMeta-ReLU    dim= 64 dead=  5 (0.08) eff_rank= 20.00 unique=20000
+  nf_cicids2018_v3     Infiltration    ProtoNet         dim=128 dead=  2 (0.02) eff_rank= 14.77 unique=19989
+  nf_cicids2018_v3     Infiltration    ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.49 unique=19996
+[done] nf_cicids2018_v3 Infiltration in 26s
+  nf_cicids2018_v3     WebAttack       OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 24.63 unique=20000
+  nf_cicids2018_v3     WebAttack       OpenMeta-ReLU    dim= 64 dead= 39 (0.61) eff_rank=  9.26 unique=19996
+  nf_cicids2018_v3     WebAttack       ProtoNet         dim=128 dead=  4 (0.03) eff_rank=  9.83 unique=19981
+  nf_cicids2018_v3     WebAttack       ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  6.47 unique=19998
+[done] nf_cicids2018_v3 WebAttack in 25s
+  nf_unsw_nb15_v3      Analysis        OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 31.43 unique=20000
+  nf_unsw_nb15_v3      Analysis        OpenMeta-ReLU    dim= 64 dead= 64 (1.00) eff_rank=  0.00 unique=1
+  nf_unsw_nb15_v3      Analysis        ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 10.75 unique=20000
+  nf_unsw_nb15_v3      Analysis        ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  9.13 unique=20000
+[done] nf_unsw_nb15_v3 Analysis in 25s
+  nf_unsw_nb15_v3      Backdoor        OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 31.66 unique=20000
+  nf_unsw_nb15_v3      Backdoor        OpenMeta-ReLU    dim= 64 dead= 64 (1.00) eff_rank=  0.00 unique=1
+  nf_unsw_nb15_v3      Backdoor        ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 11.05 unique=20000
+  nf_unsw_nb15_v3      Backdoor        ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  9.28 unique=20000
+[done] nf_unsw_nb15_v3 Backdoor in 23s
+  nf_unsw_nb15_v3      DoS             OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 33.33 unique=20000
+  nf_unsw_nb15_v3      DoS             OpenMeta-ReLU    dim= 64 dead= 62 (0.97) eff_rank=  1.01 unique=1
+  nf_unsw_nb15_v3      DoS             ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 11.04 unique=19998
+  nf_unsw_nb15_v3      DoS             ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.80 unique=20000
+[done] nf_unsw_nb15_v3 DoS in 25s
+  nf_unsw_nb15_v3      Exploits        OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 33.09 unique=20000
+  nf_unsw_nb15_v3      Exploits        OpenMeta-ReLU    dim= 64 dead= 63 (0.98) eff_rank=  1.00 unique=1
+  nf_unsw_nb15_v3      Exploits        ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 13.17 unique=20000
+  nf_unsw_nb15_v3      Exploits        ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.97 unique=20000
+[done] nf_unsw_nb15_v3 Exploits in 24s
+  nf_unsw_nb15_v3      Fuzzers         OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 31.01 unique=20000
+  nf_unsw_nb15_v3      Fuzzers         OpenMeta-ReLU    dim= 64 dead= 64 (1.00) eff_rank=  0.00 unique=1
+  nf_unsw_nb15_v3      Fuzzers         ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 13.20 unique=20000
+  nf_unsw_nb15_v3      Fuzzers         ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.43 unique=20000
+[done] nf_unsw_nb15_v3 Fuzzers in 25s
+  nf_unsw_nb15_v3      Generic         OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 36.58 unique=19998
+  nf_unsw_nb15_v3      Generic         OpenMeta-ReLU    dim= 64 dead= 62 (0.97) eff_rank=  1.71 unique=3
+  nf_unsw_nb15_v3      Generic         ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 10.93 unique=20000
+  nf_unsw_nb15_v3      Generic         ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.60 unique=20000
+[done] nf_unsw_nb15_v3 Generic in 24s
+  nf_unsw_nb15_v3      Reconnaissance  OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 31.59 unique=20000
+  nf_unsw_nb15_v3      Reconnaissance  OpenMeta-ReLU    dim= 64 dead= 62 (0.97) eff_rank=  1.99 unique=3
+  nf_unsw_nb15_v3      Reconnaissance  ProtoNet         dim=128 dead=  0 (0.00) eff_rank=  9.44 unique=20000
+  nf_unsw_nb15_v3      Reconnaissance  ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  8.36 unique=20000
+[done] nf_unsw_nb15_v3 Reconnaissance in 25s
+  nf_unsw_nb15_v3      Shellcode       OpenMeta         dim= 64 dead=  0 (0.00) eff_rank= 36.13 unique=19995
+  nf_unsw_nb15_v3      Shellcode       OpenMeta-ReLU    dim= 64 dead= 62 (0.97) eff_rank=  1.53 unique=1
+  nf_unsw_nb15_v3      Shellcode       ProtoNet         dim=128 dead=  0 (0.00) eff_rank= 12.40 unique=20000
+  nf_unsw_nb15_v3      Shellcode       ProtoNet-noReLU  dim=128 dead=  0 (0.00) eff_rank=  9.61 unique=20000
+[done] nf_unsw_nb15_v3 Shellcode in 27s
+                                   dead_frac               eff_rank                   n_unique              
+                                        mean    min    max     mean     min     max       mean    min    max
+dataset            encoder                                                                                  
+cicids2017_engelen OpenMeta            0.000  0.000  0.000   22.365  20.850  25.917  19999.750  19999  20000
+                   OpenMeta-ReLU       0.121  0.000  0.453   24.590  12.878  28.660  19999.000  19998  20000
+                   ProtoNet            0.012  0.000  0.039   15.307  13.190  19.730  19994.000  19989  20000
+                   ProtoNet-noReLU     0.000  0.000  0.000    7.508   6.913   8.399  19997.250  19994  20000
+nf_cicids2018_v3   OpenMeta            0.000  0.000  0.000   25.020  21.943  30.377  20000.000  20000  20000
+                   OpenMeta-ReLU       0.503  0.078  0.656   10.599   6.228  19.996  19998.600  19996  20000
+                   ProtoNet            0.028  0.000  0.047   10.442   8.666  14.772  19979.400  19960  19989
+                   ProtoNet-noReLU     0.000  0.000  0.000    6.318   5.259   6.734  19998.400  19996  20000
+nf_unsw_nb15_v3    OpenMeta            0.000  0.000  0.000   33.103  31.009  36.584  19999.125  19995  20000
+                   OpenMeta-ReLU       0.982  0.969  1.000    0.904   0.000   1.990      1.500      1      3
+                   ProtoNet            0.000  0.000  0.000   11.498   9.437  13.203  19999.750  19998  20000
+                   ProtoNet-noReLU     0.000  0.000  0.000    8.898   8.358   9.609  20000.000  20000  20000

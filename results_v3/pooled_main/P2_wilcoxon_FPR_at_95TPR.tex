@@ -1,0 +1,18 @@
+\begin{table}
+\caption{OpenMeta vs each method on FPR@95TPR: pooled (dataset, family) blocks, seed-averaged; Wilcoxon signed-rank, Holm-corrected; rank-biserial > 0 favours OpenMeta}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+method & n\_blocks & proposed\_mean & method\_mean & mean\_diff(+ = proposed better) & diff\_ci95\_lo & diff\_ci95\_hi & wins & ties & losses & W & p & rank\_biserial & p\_holm \\
+\midrule
+MSP-RF & 17 & 0.3637 & 0.2843 & -0.0794 & -0.1796 & 0.02045 & 7 & 0 & 10 & 50 & 0.2247 & -0.3464 & 0.6741 \\
+ProtoNet & 17 & 0.3637 & 0.363 & -0.000734 & -0.1526 & 0.1656 & 9 & 0 & 8 & 74 & 0.9265 & -0.03268 & 0.9265 \\
+Fusion(AE+kNN-raw) & 17 & 0.3637 & 0.4001 & 0.03635 & -0.03448 & 0.09883 & 14 & 0 & 3 & 43 & 0.1202 & 0.4379 & 0.601 \\
+Mahalanobis & 17 & 0.3637 & 0.4045 & 0.0408 & -0.01626 & 0.0897 & 12 & 0 & 5 & 36 & 0.05688 & 0.5294 & 0.3413 \\
+OpenMax & 17 & 0.3637 & 0.437 & 0.07331 & -0.1246 & 0.2766 & 8 & 0 & 9 & 60 & 0.4586 & 0.2157 & 0.9171 \\
+Autoencoder & 17 & 0.3637 & 0.4392 & 0.0755 & -0.007558 & 0.1492 & 14 & 0 & 3 & 43 & 0.1202 & 0.4379 & 0.601 \\
+kNN-raw & 17 & 0.3637 & 0.4402 & 0.07648 & 0.03534 & 0.1211 & 14 & 0 & 3 & 17 & 0.003159 & 0.7778 & 0.02527 \\
+kNN & 17 & 0.3637 & 0.4664 & 0.1027 & 0.06114 & 0.1464 & 15 & 0 & 2 & 7 & 0.0002899 & 0.9085 & 0.002609 \\
+DeepSVDD & 17 & 0.3637 & 0.5196 & 0.1558 & 0.0584 & 0.2438 & 13 & 0 & 4 & 25 & 0.01286 & 0.6732 & 0.09004 \\
+\bottomrule
+\end{tabular}
+\end{table}

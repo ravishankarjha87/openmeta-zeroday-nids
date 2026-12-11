@@ -1,0 +1,16 @@
+\begin{table}
+\caption{OpenMeta vs each method on cf1_DR: pooled (dataset, family) blocks, seed-averaged; Wilcoxon signed-rank, Holm-corrected; rank-biserial > 0 favours OpenMeta}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+method & n\_blocks & proposed\_mean & method\_mean & mean\_diff(+ = proposed better) & diff\_ci95\_lo & diff\_ci95\_hi & wins & ties & losses & W & p & rank\_biserial & p\_holm \\
+\midrule
+ProtoNet & 17 & 0.3604 & 0.4883 & -0.1279 & -0.3897 & 0.1278 & 8 & 0 & 9 & 60 & 0.4586 & -0.2157 & 0.9171 \\
+OpenMeta-kNN & 17 & 0.3604 & 0.3901 & -0.02972 & -0.1082 & 0.06668 & 4 & 0 & 13 & 41 & 0.09837 & -0.4641 & 0.4919 \\
+ProtoNet-noReLU & 17 & 0.3604 & 0.3731 & -0.01274 & -0.2312 & 0.2117 & 8 & 0 & 9 & 74 & 0.9265 & -0.03268 & 0.9265 \\
+OpenMeta-noRec & 17 & 0.3604 & 0.3365 & 0.02385 & -0.01689 & 0.06059 & 12 & 0 & 5 & 46 & 0.1594 & 0.3987 & 0.6375 \\
+OpenMeta-noPU & 17 & 0.3604 & 0.3331 & 0.02722 & -0.0547 & 0.1032 & 13 & 0 & 4 & 49 & 0.2069 & 0.3595 & 0.6375 \\
+OpenMeta-ReLU & 17 & 0.3604 & 0.2825 & 0.07785 & 0.01357 & 0.1433 & 14 & 0 & 3 & 30 & 0.02667 & 0.6078 & 0.16 \\
+kNN-raw & 17 & 0.3604 & 0.2592 & 0.1012 & 0.008637 & 0.1863 & 16 & 0 & 1 & 16 & 0.002579 & 0.7908 & 0.01805 \\
+\bottomrule
+\end{tabular}
+\end{table}

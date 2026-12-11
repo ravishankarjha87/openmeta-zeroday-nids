@@ -1,0 +1,16 @@
+\begin{table}
+\caption{OpenMeta vs each method on AUROC: pooled (dataset, family) blocks, seed-averaged; Wilcoxon signed-rank, Holm-corrected; rank-biserial > 0 favours OpenMeta}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+method & n\_blocks & proposed\_mean & method\_mean & mean\_diff(+ = proposed better) & diff\_ci95\_lo & diff\_ci95\_hi & wins & ties & losses & W & p & rank\_biserial & p\_holm \\
+\midrule
+OpenMeta-kNN & 17 & 0.8703 & 0.8724 & -0.002091 & -0.01824 & 0.01337 & 7 & 0 & 10 & 69 & 0.7467 & -0.09804 & 1 \\
+ProtoNet-noReLU & 17 & 0.8703 & 0.8705 & -0.0002434 & -0.04045 & 0.03906 & 11 & 0 & 6 & 69 & 0.7467 & 0.09804 & 1 \\
+OpenMeta-noRec & 17 & 0.8703 & 0.8544 & 0.01585 & 0.00534 & 0.02857 & 12 & 0 & 5 & 26 & 0.015 & 0.6601 & 0.075 \\
+ProtoNet & 17 & 0.8703 & 0.8423 & 0.02793 & -0.02729 & 0.08298 & 10 & 0 & 7 & 56 & 0.3529 & 0.268 & 1 \\
+OpenMeta-noPU & 17 & 0.8703 & 0.8358 & 0.03447 & 0.01548 & 0.05514 & 12 & 0 & 5 & 26 & 0.015 & 0.6601 & 0.075 \\
+OpenMeta-ReLU & 17 & 0.8703 & 0.8351 & 0.03517 & 0.01661 & 0.05591 & 14 & 0 & 3 & 14 & 0.001678 & 0.817 & 0.01175 \\
+kNN-raw & 17 & 0.8703 & 0.8345 & 0.03575 & 0.01708 & 0.05666 & 15 & 0 & 2 & 15 & 0.00209 & 0.8039 & 0.01254 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,197 @@
+results_dir: results
+cache_dir: cache
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+split:
+  min_family_size: 200
+  use_meta_val_family: true
+  train_frac: 0.6
+  val_frac: 0.2
+  caps:
+    train_benign: 50000
+    train_per_class: 10000
+    val_benign: 20000
+    val_per_class: 5000
+    test_benign: 30000
+    test_per_class: 5000
+    novel: 20000
+    meta_val: 10000
+preprocess:
+  log_transform: true
+  max_categories: 20
+  clip: 10.0
+detection:
+  alpha: 0.05
+  energy_T: 1.0
+  conformal_alphas:
+  - 0.01
+  - 0.05
+  methods:
+  - MSP-RF
+  - MSP
+  - Energy
+  - Mahalanobis
+  - kNN
+  - kNN-raw
+  - IsolationForest
+  - OCSVM
+  - Autoencoder
+  - ProtoNet
+  - ProtoNet-noReLU
+  - Siamese
+  - Fusion(AE+Maha)
+  - Fusion(AE+kNN-raw)
+  - OpenMeta
+  - OpenMeta-kNN
+  - OpenMeta-Maha
+  - OpenMeta-Rec
+  - OpenMeta-noPU
+  - OpenMeta-noRec
+  - OpenMeta-ReLU
+models:
+  mlp:
+    epochs: 20
+    batch_size: 512
+    lr: 0.001
+    emb: 128
+  rf:
+    n_estimators: 200
+  knn:
+    bank_size: 20000
+    k_grid:
+    - 1
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+    k_default: 50
+  iforest:
+    n_estimators: 200
+    max_samples: 256
+  ocsvm:
+    nu: 0.05
+    gamma: scale
+    max_train: 10000
+  ae:
+    epochs: 30
+    batch_size: 512
+    lr: 0.001
+    bottleneck: 16
+  protonet:
+    episodes: 1000
+    n_way: 5
+    k_shot: 5
+    n_query: 10
+    lr: 0.001
+    emb: 128
+    final_relu: true
+  openmeta:
+    episodes: 2000
+    n_way: 6
+    n_unknown: 1
+    k_shot: 5
+    n_query: 20
+    emb: 64
+    hidden:
+    - 512
+    - 256
+    - 128
+    dropout: 0.1
+    lr: 0.001
+    wd: 1.0e-05
+    tau: 1.0
+    margin: 1.0
+    lambda_open: 1.0
+    lambda_rec: 1.0
+    final_relu: false
+    l2: false
+    pseudo_unknown: true
+    open_score: support
+    score:
+    - knn
+    - raw
+    bank_size: 20000
+    k_grid:
+    - 1
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+    k_default: 10
+  siamese:
+    epochs: 30
+    pairs_per_class: 500
+    batch_size: 512
+    margin: 1.0
+    lr: 0.001
+    emb: 128
+    final_relu: true
+openmeta_variants:
+  OpenMeta-noPU:
+    pseudo_unknown: false
+  OpenMeta-noRec:
+    lambda_rec: 0.0
+  OpenMeta-ReLU:
+    final_relu: true
+fewshot:
+  enabled: true
+  shots:
+  - 1
+  - 5
+  - 10
+  n_way: 5
+  n_query: 15
+  episodes: 600
+  metaval_episodes: 200
+  siamese_k_grid:
+  - 1
+  - 3
+  - 5
+  - 7
+  - 10
+  methods:
+  - OpenMeta
+  - OpenMeta-1NN
+  - ProtoNet
+  - ProtoNet-noReLU
+  - Siamese-kNN
+  - SimpleShot
+  - ProtoNet-raw
+  - kNN-raw
+  - LogReg-raw
+tables:
+  reference_method: OpenMeta
+  fewshot_reference: OpenMeta
+  banner: ''
+name: nf_cicids2018_v3
+data:
+  name: netflow
+  path: data/netflow/NF-CICIDS2018-v3.parquet
+  conflict_policy: drop
+  family_patterns:
+    DoS:
+    - ^dos
+    - ^ddos
+    BruteForce:
+    - ftp-brute
+    - ssh-brute
+    WebAttack:
+    - web
+    - xss
+    - sql
+    Bot:
+    - ^bot
+    Infiltration:
+    - infilt
+  exclude_families: []
+  drop_columns:
+  - MIN_TTL
+  - MAX_TTL
+  - DNS_QUERY_ID
+  drop_patterns: []

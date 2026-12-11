@@ -1,0 +1,39 @@
+{
+  "files": [
+    "NF-CICIDS2018-v3.parquet"
+  ],
+  "rows_unmapped_label": {},
+  "rows_excluded_families": 0,
+  "dropped_columns": [
+    "MIN_TTL",
+    "MAX_TTL",
+    "DNS_QUERY_ID"
+  ],
+  "rows_raw": 2485621,
+  "rows_nonfinite_dropped": 0,
+  "rows_exact_duplicates_dropped": 1392828,
+  "rows_label_conflicts": 23920,
+  "rows_clean": 1068873,
+  "per_label_clean": {
+    "BENIGN": 537757,
+    "DDoS_attacks-LOIC-HTTP": 186592,
+    "DoS_attacks-Hulk": 100072,
+    "SSH-Bruteforce": 93979,
+    "DDOS_attack-HOIC": 80053,
+    "Infilteration": 34335,
+    "DoS_attacks-GoldenEye": 27410,
+    "DoS_attacks-Slowloris": 3510,
+    "Bot": 2791,
+    "DDOS_attack-LOIC-UDP": 1723,
+    "Brute_Force_-Web": 602,
+    "SQL_Injection": 49
+  },
+  "per_family_clean": {
+    "BENIGN": 537757,
+    "DoS": 399360,
+    "BruteForce": 93979,
+    "Infiltration": 34335,
+    "Bot": 2791,
+    "WebAttack": 651
+  }
+}

@@ -1,0 +1,18 @@
+\begin{table}
+\caption{OpenMeta vs each method on AUROC: pooled (dataset, family) blocks, seed-averaged; Wilcoxon signed-rank, Holm-corrected; rank-biserial > 0 favours OpenMeta}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+method & n\_blocks & proposed\_mean & method\_mean & mean\_diff(+ = proposed better) & diff\_ci95\_lo & diff\_ci95\_hi & wins & ties & losses & W & p & rank\_biserial & p\_holm \\
+\midrule
+MSP-RF & 17 & 0.8703 & 0.8927 & -0.02248 & -0.07216 & 0.0265 & 5 & 0 & 12 & 55 & 0.3289 & -0.281 & 0.6579 \\
+Fusion(AE+kNN-raw) & 17 & 0.8703 & 0.8436 & 0.02669 & 0.00503 & 0.04781 & 14 & 0 & 3 & 29 & 0.02322 & 0.6209 & 0.0929 \\
+ProtoNet & 17 & 0.8703 & 0.8423 & 0.02793 & -0.02654 & 0.08621 & 10 & 0 & 7 & 56 & 0.3529 & 0.268 & 0.6579 \\
+kNN & 17 & 0.8703 & 0.8387 & 0.03161 & 0.01459 & 0.05177 & 15 & 0 & 2 & 14 & 0.001678 & 0.817 & 0.01343 \\
+Mahalanobis & 17 & 0.8703 & 0.8347 & 0.03553 & 0.01288 & 0.05927 & 13 & 0 & 4 & 27 & 0.01743 & 0.6471 & 0.08713 \\
+kNN-raw & 17 & 0.8703 & 0.8345 & 0.03575 & 0.01684 & 0.05653 & 15 & 0 & 2 & 15 & 0.00209 & 0.8039 & 0.01463 \\
+Autoencoder & 17 & 0.8703 & 0.8162 & 0.05411 & 0.02626 & 0.08221 & 14 & 0 & 3 & 15 & 0.00209 & 0.8039 & 0.01463 \\
+DeepSVDD & 17 & 0.8703 & 0.7773 & 0.09301 & 0.05322 & 0.1309 & 14 & 0 & 3 & 9 & 0.0005035 & 0.8824 & 0.004532 \\
+OpenMax & 17 & 0.8703 & 0.7692 & 0.1011 & 0.0009442 & 0.206 & 11 & 0 & 6 & 45 & 0.1454 & 0.4118 & 0.4363 \\
+\bottomrule
+\end{tabular}
+\end{table}

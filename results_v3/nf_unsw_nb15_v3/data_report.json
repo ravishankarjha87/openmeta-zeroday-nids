@@ -1,0 +1,41 @@
+{
+  "files": [
+    "NF-UNSW-NB15-v3.parquet"
+  ],
+  "rows_unmapped_label": {},
+  "rows_excluded_families": 0,
+  "dropped_columns": [
+    "MIN_TTL",
+    "MAX_TTL",
+    "DNS_QUERY_ID"
+  ],
+  "rows_raw": 1127062,
+  "rows_nonfinite_dropped": 74742,
+  "rows_exact_duplicates_dropped": 491076,
+  "rows_label_conflicts": 18,
+  "rows_clean": 561226,
+  "per_label_clean": {
+    "BENIGN": 469365,
+    "Exploits": 38789,
+    "Fuzzers": 25588,
+    "Reconnaissance": 11285,
+    "DoS": 5045,
+    "Generic": 4759,
+    "Backdoor": 3448,
+    "Shellcode": 1585,
+    "Analysis": 1226,
+    "Worms": 136
+  },
+  "per_family_clean": {
+    "BENIGN": 469365,
+    "Exploits": 38789,
+    "Fuzzers": 25588,
+    "Reconnaissance": 11285,
+    "DoS": 5045,
+    "Generic": 4759,
+    "Backdoor": 3448,
+    "Shellcode": 1585,
+    "Analysis": 1226,
+    "Worms": 136
+  }
+}
