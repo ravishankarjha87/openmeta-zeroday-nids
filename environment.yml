@@ -1,0 +1,15 @@
+name: zdbench
+channels: [pytorch, conda-forge]
+dependencies:
+  - python=3.12
+  - numpy>=1.26
+  - pandas>=2.1
+  - scikit-learn>=1.4
+  - scipy>=1.11
+  - pyarrow>=14
+  - pyyaml
+  - tabulate
+  - matplotlib>=3.8
+  - pip
+  - pip:
+      - torch>=2.2   # for CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu121
