@@ -1,0 +1,753 @@
+=== nf_cicids2018_v3 | 2026-12-06 17:41:47 | python 3.12.16 | torch device cuda
+clean rows=1068873 features=44 eligible held-out families=['Bot', 'BruteForce', 'DoS', 'Infiltration', 'WebAttack']
+[run] held-out=Bot seed=0
+    MSP              AUROC=0.715 FPR95=0.339 DR@thr=0.035 FARbenign@thr=0.094
+    Energy           AUROC=0.652 FPR95=0.573 DR@thr=0.016 FARbenign@thr=0.100
+    Mahalanobis      AUROC=0.978 FPR95=0.052 DR@thr=0.934 FARbenign@thr=0.047
+    kNN              AUROC=0.970 FPR95=0.047 DR@thr=0.990 FARbenign@thr=0.069
+    MSP-RF           AUROC=0.851 FPR95=0.238 DR@thr=0.207 FARbenign@thr=0.066
+    IsolationForest  AUROC=0.659 FPR95=0.504 DR@thr=0.035 FARbenign@thr=0.060
+    OCSVM            AUROC=0.463 FPR95=0.822 DR@thr=0.048 FARbenign@thr=0.058
+    Autoencoder      AUROC=0.933 FPR95=0.098 DR@thr=0.211 FARbenign@thr=0.069
+    ProtoNet         AUROC=0.873 FPR95=0.340 DR@thr=0.304 FARbenign@thr=0.036
+    Siamese          AUROC=0.924 FPR95=0.290 DR@thr=0.672 FARbenign@thr=0.095
+    few-shot ProtoNet     K=1  macroF1=0.554±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.561±0.008
+    few-shot SimpleShot   K=1  macroF1=0.617±0.009
+    few-shot ProtoNet-raw K=1  macroF1=0.394±0.007
+    few-shot kNN-raw      K=1  macroF1=0.394±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.399±0.008
+    few-shot ProtoNet     K=5  macroF1=0.639±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.737±0.004
+    few-shot SimpleShot   K=5  macroF1=0.791±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.495±0.007
+    few-shot kNN-raw      K=5  macroF1=0.629±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.632±0.005
+    few-shot ProtoNet     K=10 macroF1=0.630±0.005
+    few-shot Siamese-kNN  K=10 macroF1=0.762±0.004
+    few-shot SimpleShot   K=10 macroF1=0.812±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.518±0.006
+    few-shot kNN-raw      K=10 macroF1=0.695±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.692±0.005
+[done] Bot seed 0 in 71s
+[run] held-out=Bot seed=1
+    MSP              AUROC=0.683 FPR95=0.474 DR@thr=0.018 FARbenign@thr=0.062
+    Energy           AUROC=0.296 FPR95=0.770 DR@thr=0.005 FARbenign@thr=0.054
+    Mahalanobis      AUROC=0.942 FPR95=0.133 DR@thr=0.544 FARbenign@thr=0.055
+    kNN              AUROC=0.974 FPR95=0.041 DR@thr=0.995 FARbenign@thr=0.065
+    MSP-RF           AUROC=0.715 FPR95=0.400 DR@thr=0.181 FARbenign@thr=0.044
+    IsolationForest  AUROC=0.882 FPR95=0.253 DR@thr=0.077 FARbenign@thr=0.050
+    OCSVM            AUROC=0.700 FPR95=0.599 DR@thr=0.106 FARbenign@thr=0.058
+    Autoencoder      AUROC=0.947 FPR95=0.070 DR@thr=0.225 FARbenign@thr=0.055
+    ProtoNet         AUROC=0.765 FPR95=0.352 DR@thr=0.010 FARbenign@thr=0.063
+    Siamese          AUROC=0.224 FPR95=0.838 DR@thr=0.005 FARbenign@thr=0.068
+    few-shot ProtoNet     K=1  macroF1=0.710±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.659±0.006
+    few-shot SimpleShot   K=1  macroF1=0.684±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.521±0.007
+    few-shot kNN-raw      K=1  macroF1=0.521±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.519±0.007
+    few-shot ProtoNet     K=5  macroF1=0.735±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.754±0.004
+    few-shot SimpleShot   K=5  macroF1=0.792±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.598±0.006
+    few-shot kNN-raw      K=5  macroF1=0.690±0.004
+    few-shot LogReg-raw   K=5  macroF1=0.673±0.005
+    few-shot ProtoNet     K=10 macroF1=0.715±0.007
+    few-shot Siamese-kNN  K=10 macroF1=0.778±0.004
+    few-shot SimpleShot   K=10 macroF1=0.816±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.612±0.005
+    few-shot kNN-raw      K=10 macroF1=0.732±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.726±0.004
+[done] Bot seed 1 in 42s
+[run] held-out=Bot seed=2
+    MSP              AUROC=0.877 FPR95=0.241 DR@thr=0.078 FARbenign@thr=0.092
+    Energy           AUROC=0.944 FPR95=0.083 DR@thr=0.746 FARbenign@thr=0.103
+    Mahalanobis      AUROC=0.974 FPR95=0.041 DR@thr=0.994 FARbenign@thr=0.056
+    kNN              AUROC=0.986 FPR95=0.018 DR@thr=0.996 FARbenign@thr=0.092
+    MSP-RF           AUROC=0.995 FPR95=0.007 DR@thr=1.000 FARbenign@thr=0.046
+    IsolationForest  AUROC=0.667 FPR95=0.471 DR@thr=0.013 FARbenign@thr=0.074
+    OCSVM            AUROC=0.459 FPR95=0.822 DR@thr=0.056 FARbenign@thr=0.072
+    Autoencoder      AUROC=0.955 FPR95=0.063 DR@thr=0.797 FARbenign@thr=0.097
+    ProtoNet         AUROC=0.978 FPR95=0.049 DR@thr=0.943 FARbenign@thr=0.046
+    Siamese          AUROC=0.938 FPR95=0.316 DR@thr=0.841 FARbenign@thr=0.096
+    few-shot ProtoNet     K=1  macroF1=0.752±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.773±0.008
+    few-shot SimpleShot   K=1  macroF1=0.708±0.008
+    few-shot ProtoNet-raw K=1  macroF1=0.551±0.007
+    few-shot kNN-raw      K=1  macroF1=0.551±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.552±0.008
+    few-shot ProtoNet     K=5  macroF1=0.883±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.925±0.004
+    few-shot SimpleShot   K=5  macroF1=0.913±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.656±0.006
+    few-shot kNN-raw      K=5  macroF1=0.792±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.790±0.005
+    few-shot ProtoNet     K=10 macroF1=0.899±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.956±0.002
+    few-shot SimpleShot   K=10 macroF1=0.935±0.003
+    few-shot ProtoNet-raw K=10 macroF1=0.681±0.005
+    few-shot kNN-raw      K=10 macroF1=0.862±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.861±0.004
+[done] Bot seed 2 in 62s
+[run] held-out=Bot seed=3
+    MSP              AUROC=0.762 FPR95=0.332 DR@thr=0.054 FARbenign@thr=0.097
+    Energy           AUROC=0.898 FPR95=0.360 DR@thr=0.505 FARbenign@thr=0.090
+    Mahalanobis      AUROC=0.980 FPR95=0.044 DR@thr=0.973 FARbenign@thr=0.043
+    kNN              AUROC=0.995 FPR95=0.017 DR@thr=0.995 FARbenign@thr=0.089
+    MSP-RF           AUROC=0.867 FPR95=0.195 DR@thr=0.211 FARbenign@thr=0.076
+    IsolationForest  AUROC=0.646 FPR95=0.506 DR@thr=0.013 FARbenign@thr=0.058
+    OCSVM            AUROC=0.424 FPR95=0.853 DR@thr=0.049 FARbenign@thr=0.067
+    Autoencoder      AUROC=0.960 FPR95=0.055 DR@thr=0.985 FARbenign@thr=0.090
+    ProtoNet         AUROC=0.968 FPR95=0.124 DR@thr=0.776 FARbenign@thr=0.005
+    Siamese          AUROC=0.942 FPR95=0.344 DR@thr=0.815 FARbenign@thr=0.106
+    few-shot ProtoNet     K=1  macroF1=0.607±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.620±0.007
+    few-shot SimpleShot   K=1  macroF1=0.706±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.534±0.008
+    few-shot kNN-raw      K=1  macroF1=0.534±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.539±0.008
+    few-shot ProtoNet     K=5  macroF1=0.729±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.737±0.005
+    few-shot SimpleShot   K=5  macroF1=0.850±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.634±0.006
+    few-shot kNN-raw      K=5  macroF1=0.721±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.729±0.005
+    few-shot ProtoNet     K=10 macroF1=0.734±0.005
+    few-shot Siamese-kNN  K=10 macroF1=0.775±0.004
+    few-shot SimpleShot   K=10 macroF1=0.873±0.003
+    few-shot ProtoNet-raw K=10 macroF1=0.661±0.006
+    few-shot kNN-raw      K=10 macroF1=0.767±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.770±0.004
+[done] Bot seed 3 in 66s
+[run] held-out=Bot seed=4
+    MSP              AUROC=0.675 FPR95=0.383 DR@thr=0.032 FARbenign@thr=0.090
+    Energy           AUROC=0.784 FPR95=0.560 DR@thr=0.018 FARbenign@thr=0.084
+    Mahalanobis      AUROC=0.976 FPR95=0.053 DR@thr=0.938 FARbenign@thr=0.054
+    kNN              AUROC=0.994 FPR95=0.009 DR@thr=0.995 FARbenign@thr=0.081
+    MSP-RF           AUROC=0.824 FPR95=0.250 DR@thr=0.192 FARbenign@thr=0.063
+    IsolationForest  AUROC=0.618 FPR95=0.563 DR@thr=0.014 FARbenign@thr=0.051
+    OCSVM            AUROC=0.419 FPR95=0.857 DR@thr=0.047 FARbenign@thr=0.065
+    Autoencoder      AUROC=0.960 FPR95=0.055 DR@thr=0.927 FARbenign@thr=0.068
+    ProtoNet         AUROC=0.820 FPR95=0.579 DR@thr=0.006 FARbenign@thr=0.035
+    Siamese          AUROC=0.897 FPR95=0.478 DR@thr=0.771 FARbenign@thr=0.087
+    few-shot ProtoNet     K=1  macroF1=0.555±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.621±0.007
+    few-shot SimpleShot   K=1  macroF1=0.569±0.008
+    few-shot ProtoNet-raw K=1  macroF1=0.397±0.008
+    few-shot kNN-raw      K=1  macroF1=0.397±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.403±0.008
+    few-shot ProtoNet     K=5  macroF1=0.683±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.732±0.004
+    few-shot SimpleShot   K=5  macroF1=0.768±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.492±0.007
+    few-shot kNN-raw      K=5  macroF1=0.627±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.625±0.006
+    few-shot ProtoNet     K=10 macroF1=0.689±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.765±0.004
+    few-shot SimpleShot   K=10 macroF1=0.805±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.519±0.006
+    few-shot kNN-raw      K=10 macroF1=0.691±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.690±0.004
+[done] Bot seed 4 in 65s
+[run] held-out=BruteForce seed=0
+    MSP              AUROC=0.403 FPR95=0.599 DR@thr=0.000 FARbenign@thr=0.094
+    Energy           AUROC=0.656 FPR95=0.375 DR@thr=0.000 FARbenign@thr=0.100
+    Mahalanobis      AUROC=0.996 FPR95=0.004 DR@thr=1.000 FARbenign@thr=0.047
+    kNN              AUROC=0.984 FPR95=0.017 DR@thr=1.000 FARbenign@thr=0.085
+    MSP-RF           AUROC=1.000 FPR95=0.000 DR@thr=1.000 FARbenign@thr=0.066
+    IsolationForest  AUROC=0.843 FPR95=0.177 DR@thr=0.000 FARbenign@thr=0.060
+    OCSVM            AUROC=0.856 FPR95=0.178 DR@thr=0.002 FARbenign@thr=0.058
+    Autoencoder      AUROC=0.992 FPR95=0.009 DR@thr=1.000 FARbenign@thr=0.069
+    ProtoNet         AUROC=0.945 FPR95=0.065 DR@thr=0.207 FARbenign@thr=0.036
+    Siamese          AUROC=0.988 FPR95=0.016 DR@thr=1.000 FARbenign@thr=0.095
+    few-shot ProtoNet     K=1  macroF1=0.601±0.008
+    few-shot Siamese-kNN  K=1  macroF1=0.617±0.008
+    few-shot SimpleShot   K=1  macroF1=0.610±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.417±0.007
+    few-shot kNN-raw      K=1  macroF1=0.417±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.419±0.007
+    few-shot ProtoNet     K=5  macroF1=0.713±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.774±0.004
+    few-shot SimpleShot   K=5  macroF1=0.748±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.514±0.007
+    few-shot kNN-raw      K=5  macroF1=0.646±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.642±0.005
+    few-shot ProtoNet     K=10 macroF1=0.704±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.788±0.004
+    few-shot SimpleShot   K=10 macroF1=0.775±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.536±0.006
+    few-shot kNN-raw      K=10 macroF1=0.707±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.699±0.005
+[done] BruteForce seed 0 in 69s
+[run] held-out=BruteForce seed=1
+    MSP              AUROC=0.047 FPR95=0.959 DR@thr=0.000 FARbenign@thr=0.053
+    Energy           AUROC=0.704 FPR95=0.415 DR@thr=0.001 FARbenign@thr=0.050
+    Mahalanobis      AUROC=0.996 FPR95=0.005 DR@thr=1.000 FARbenign@thr=0.038
+    kNN              AUROC=0.976 FPR95=0.027 DR@thr=1.000 FARbenign@thr=0.056
+    MSP-RF           AUROC=0.698 FPR95=0.326 DR@thr=0.000 FARbenign@thr=0.036
+    IsolationForest  AUROC=0.911 FPR95=0.101 DR@thr=0.000 FARbenign@thr=0.045
+    OCSVM            AUROC=0.865 FPR95=0.171 DR@thr=0.001 FARbenign@thr=0.049
+    Autoencoder      AUROC=0.978 FPR95=0.023 DR@thr=1.000 FARbenign@thr=0.043
+    ProtoNet         AUROC=0.982 FPR95=0.018 DR@thr=1.000 FARbenign@thr=0.047
+    Siamese          AUROC=0.637 FPR95=0.377 DR@thr=0.000 FARbenign@thr=0.056
+    few-shot ProtoNet     K=1  macroF1=0.692±0.008
+    few-shot Siamese-kNN  K=1  macroF1=0.651±0.007
+    few-shot SimpleShot   K=1  macroF1=0.611±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.523±0.007
+    few-shot kNN-raw      K=1  macroF1=0.523±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.521±0.007
+    few-shot ProtoNet     K=5  macroF1=0.641±0.007
+    few-shot Siamese-kNN  K=5  macroF1=0.775±0.005
+    few-shot SimpleShot   K=5  macroF1=0.718±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.603±0.006
+    few-shot kNN-raw      K=5  macroF1=0.692±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.681±0.005
+    few-shot ProtoNet     K=10 macroF1=0.609±0.005
+    few-shot Siamese-kNN  K=10 macroF1=0.799±0.003
+    few-shot SimpleShot   K=10 macroF1=0.725±0.006
+    few-shot ProtoNet-raw K=10 macroF1=0.619±0.006
+    few-shot kNN-raw      K=10 macroF1=0.741±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.731±0.004
+[done] BruteForce seed 1 in 43s
+[run] held-out=BruteForce seed=2
+    MSP              AUROC=0.684 FPR95=0.348 DR@thr=0.000 FARbenign@thr=0.082
+    Energy           AUROC=0.692 FPR95=0.333 DR@thr=0.000 FARbenign@thr=0.094
+    Mahalanobis      AUROC=0.998 FPR95=0.002 DR@thr=1.000 FARbenign@thr=0.063
+    kNN              AUROC=0.956 FPR95=0.046 DR@thr=1.000 FARbenign@thr=0.088
+    MSP-RF           AUROC=0.998 FPR95=0.002 DR@thr=1.000 FARbenign@thr=0.049
+    IsolationForest  AUROC=0.796 FPR95=0.214 DR@thr=0.000 FARbenign@thr=0.068
+    OCSVM            AUROC=0.784 FPR95=0.254 DR@thr=0.001 FARbenign@thr=0.066
+    Autoencoder      AUROC=0.992 FPR95=0.009 DR@thr=1.000 FARbenign@thr=0.086
+    ProtoNet         AUROC=0.970 FPR95=0.030 DR@thr=1.000 FARbenign@thr=0.075
+    Siamese          AUROC=0.926 FPR95=0.078 DR@thr=0.002 FARbenign@thr=0.092
+    few-shot ProtoNet     K=1  macroF1=0.755±0.008
+    few-shot Siamese-kNN  K=1  macroF1=0.732±0.007
+    few-shot SimpleShot   K=1  macroF1=0.731±0.006
+    few-shot ProtoNet-raw K=1  macroF1=0.544±0.007
+    few-shot kNN-raw      K=1  macroF1=0.544±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.543±0.007
+    few-shot ProtoNet     K=5  macroF1=0.882±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.924±0.004
+    few-shot SimpleShot   K=5  macroF1=0.865±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.646±0.006
+    few-shot kNN-raw      K=5  macroF1=0.784±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.782±0.005
+    few-shot ProtoNet     K=10 macroF1=0.894±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.963±0.002
+    few-shot SimpleShot   K=10 macroF1=0.888±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.675±0.006
+    few-shot kNN-raw      K=10 macroF1=0.865±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.860±0.004
+[done] BruteForce seed 2 in 62s
+[run] held-out=BruteForce seed=3
+    MSP              AUROC=0.621 FPR95=0.432 DR@thr=0.000 FARbenign@thr=0.092
+    Energy           AUROC=0.578 FPR95=0.456 DR@thr=0.000 FARbenign@thr=0.085
+    Mahalanobis      AUROC=0.995 FPR95=0.008 DR@thr=1.000 FARbenign@thr=0.048
+    kNN              AUROC=0.998 FPR95=0.004 DR@thr=1.000 FARbenign@thr=0.081
+    MSP-RF           AUROC=0.823 FPR95=0.188 DR@thr=0.000 FARbenign@thr=0.065
+    IsolationForest  AUROC=0.783 FPR95=0.238 DR@thr=0.000 FARbenign@thr=0.058
+    OCSVM            AUROC=0.823 FPR95=0.205 DR@thr=0.002 FARbenign@thr=0.060
+    Autoencoder      AUROC=0.989 FPR95=0.012 DR@thr=1.000 FARbenign@thr=0.079
+    ProtoNet         AUROC=0.971 FPR95=0.036 DR@thr=1.000 FARbenign@thr=0.004
+    Siamese          AUROC=0.531 FPR95=0.525 DR@thr=0.000 FARbenign@thr=0.094
+    few-shot ProtoNet     K=1  macroF1=0.674±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.626±0.007
+    few-shot SimpleShot   K=1  macroF1=0.711±0.006
+    few-shot ProtoNet-raw K=1  macroF1=0.536±0.008
+    few-shot kNN-raw      K=1  macroF1=0.536±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.542±0.008
+    few-shot ProtoNet     K=5  macroF1=0.796±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.781±0.004
+    few-shot SimpleShot   K=5  macroF1=0.851±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.642±0.006
+    few-shot kNN-raw      K=5  macroF1=0.729±0.004
+    few-shot LogReg-raw   K=5  macroF1=0.739±0.005
+    few-shot ProtoNet     K=10 macroF1=0.807±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.807±0.003
+    few-shot SimpleShot   K=10 macroF1=0.870±0.003
+    few-shot ProtoNet-raw K=10 macroF1=0.674±0.006
+    few-shot kNN-raw      K=10 macroF1=0.767±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.773±0.004
+[done] BruteForce seed 3 in 66s
+[run] held-out=BruteForce seed=4
+    MSP              AUROC=0.390 FPR95=0.615 DR@thr=0.000 FARbenign@thr=0.090
+    Energy           AUROC=0.782 FPR95=0.237 DR@thr=0.000 FARbenign@thr=0.084
+    Mahalanobis      AUROC=0.995 FPR95=0.006 DR@thr=1.000 FARbenign@thr=0.054
+    kNN              AUROC=0.987 FPR95=0.014 DR@thr=1.000 FARbenign@thr=0.081
+    MSP-RF           AUROC=0.977 FPR95=0.032 DR@thr=1.000 FARbenign@thr=0.063
+    IsolationForest  AUROC=0.837 FPR95=0.185 DR@thr=0.000 FARbenign@thr=0.051
+    OCSVM            AUROC=0.815 FPR95=0.221 DR@thr=0.002 FARbenign@thr=0.065
+    Autoencoder      AUROC=0.987 FPR95=0.013 DR@thr=1.000 FARbenign@thr=0.068
+    ProtoNet         AUROC=0.993 FPR95=0.010 DR@thr=1.000 FARbenign@thr=0.035
+    Siamese          AUROC=0.908 FPR95=0.108 DR@thr=0.001 FARbenign@thr=0.087
+    few-shot ProtoNet     K=1  macroF1=0.581±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.629±0.009
+    few-shot SimpleShot   K=1  macroF1=0.583±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.428±0.007
+    few-shot kNN-raw      K=1  macroF1=0.428±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.430±0.007
+    few-shot ProtoNet     K=5  macroF1=0.726±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.758±0.004
+    few-shot SimpleShot   K=5  macroF1=0.718±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.512±0.007
+    few-shot kNN-raw      K=5  macroF1=0.643±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.634±0.005
+    few-shot ProtoNet     K=10 macroF1=0.728±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.784±0.003
+    few-shot SimpleShot   K=10 macroF1=0.746±0.006
+    few-shot ProtoNet-raw K=10 macroF1=0.540±0.007
+    few-shot kNN-raw      K=10 macroF1=0.702±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.698±0.004
+[done] BruteForce seed 4 in 68s
+[run] held-out=DoS seed=0
+    MSP              AUROC=0.678 FPR95=0.751 DR@thr=0.156 FARbenign@thr=0.060
+    Energy           AUROC=0.883 FPR95=0.398 DR@thr=0.541 FARbenign@thr=0.063
+    Mahalanobis      AUROC=0.943 FPR95=0.271 DR@thr=0.798 FARbenign@thr=0.056
+    kNN              AUROC=0.988 FPR95=0.054 DR@thr=0.958 FARbenign@thr=0.066
+    MSP-RF           AUROC=0.861 FPR95=0.258 DR@thr=0.033 FARbenign@thr=0.041
+    IsolationForest  AUROC=0.766 FPR95=0.456 DR@thr=0.264 FARbenign@thr=0.058
+    OCSVM            AUROC=0.852 FPR95=0.515 DR@thr=0.398 FARbenign@thr=0.059
+    Autoencoder      AUROC=0.966 FPR95=0.109 DR@thr=0.786 FARbenign@thr=0.057
+    ProtoNet         AUROC=0.888 FPR95=0.875 DR@thr=0.751 FARbenign@thr=0.065
+    Siamese          AUROC=0.838 FPR95=0.873 DR@thr=0.662 FARbenign@thr=0.070
+    few-shot ProtoNet     K=1  macroF1=0.576±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.621±0.008
+    few-shot SimpleShot   K=1  macroF1=0.559±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.414±0.007
+    few-shot kNN-raw      K=1  macroF1=0.414±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.414±0.007
+    few-shot ProtoNet     K=5  macroF1=0.628±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.726±0.005
+    few-shot SimpleShot   K=5  macroF1=0.674±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.497±0.007
+    few-shot kNN-raw      K=5  macroF1=0.643±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.637±0.005
+    few-shot ProtoNet     K=10 macroF1=0.631±0.006
+    few-shot Siamese-kNN  K=10 macroF1=0.749±0.004
+    few-shot SimpleShot   K=10 macroF1=0.697±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.514±0.007
+    few-shot kNN-raw      K=10 macroF1=0.706±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.704±0.004
+[done] DoS seed 0 in 45s
+[run] held-out=DoS seed=1
+    MSP              AUROC=0.368 FPR95=0.807 DR@thr=0.020 FARbenign@thr=0.053
+    Energy           AUROC=0.835 FPR95=0.672 DR@thr=0.651 FARbenign@thr=0.050
+    Mahalanobis      AUROC=0.985 FPR95=0.052 DR@thr=0.928 FARbenign@thr=0.038
+    kNN              AUROC=0.989 FPR95=0.042 DR@thr=0.955 FARbenign@thr=0.056
+    MSP-RF           AUROC=0.909 FPR95=0.223 DR@thr=0.206 FARbenign@thr=0.036
+    IsolationForest  AUROC=0.750 FPR95=0.527 DR@thr=0.246 FARbenign@thr=0.045
+    OCSVM            AUROC=0.860 FPR95=0.451 DR@thr=0.302 FARbenign@thr=0.049
+    Autoencoder      AUROC=0.960 FPR95=0.168 DR@thr=0.784 FARbenign@thr=0.043
+    ProtoNet         AUROC=0.961 FPR95=0.094 DR@thr=0.913 FARbenign@thr=0.047
+    Siamese          AUROC=0.878 FPR95=0.984 DR@thr=0.798 FARbenign@thr=0.056
+    few-shot ProtoNet     K=1  macroF1=0.571±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.625±0.008
+    few-shot SimpleShot   K=1  macroF1=0.562±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.412±0.008
+    few-shot kNN-raw      K=1  macroF1=0.412±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.416±0.008
+    few-shot ProtoNet     K=5  macroF1=0.545±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.716±0.004
+    few-shot SimpleShot   K=5  macroF1=0.687±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.491±0.007
+    few-shot kNN-raw      K=5  macroF1=0.631±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.633±0.006
+    few-shot ProtoNet     K=10 macroF1=0.528±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.742±0.004
+    few-shot SimpleShot   K=10 macroF1=0.712±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.513±0.006
+    few-shot kNN-raw      K=10 macroF1=0.700±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.702±0.004
+[done] DoS seed 1 in 42s
+[run] held-out=DoS seed=2
+    MSP              AUROC=0.969 FPR95=0.052 DR@thr=0.960 FARbenign@thr=0.061
+    Energy           AUROC=0.975 FPR95=0.052 DR@thr=0.959 FARbenign@thr=0.061
+    Mahalanobis      AUROC=0.990 FPR95=0.042 DR@thr=0.992 FARbenign@thr=0.057
+    kNN              AUROC=0.979 FPR95=0.119 DR@thr=0.893 FARbenign@thr=0.066
+    MSP-RF           AUROC=0.998 FPR95=0.003 DR@thr=1.000 FARbenign@thr=0.036
+    IsolationForest  AUROC=0.765 FPR95=0.471 DR@thr=0.261 FARbenign@thr=0.062
+    OCSVM            AUROC=0.885 FPR95=0.496 DR@thr=0.637 FARbenign@thr=0.064
+    Autoencoder      AUROC=0.968 FPR95=0.089 DR@thr=0.817 FARbenign@thr=0.060
+    ProtoNet         AUROC=0.980 FPR95=0.023 DR@thr=0.989 FARbenign@thr=0.057
+    Siamese          AUROC=0.970 FPR95=0.064 DR@thr=0.882 FARbenign@thr=0.060
+    few-shot ProtoNet     K=1  macroF1=0.801±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.814±0.007
+    few-shot SimpleShot   K=1  macroF1=0.741±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.545±0.007
+    few-shot kNN-raw      K=1  macroF1=0.545±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.545±0.007
+    few-shot ProtoNet     K=5  macroF1=0.814±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.907±0.003
+    few-shot SimpleShot   K=5  macroF1=0.860±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.632±0.006
+    few-shot kNN-raw      K=5  macroF1=0.786±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.781±0.005
+    few-shot ProtoNet     K=10 macroF1=0.825±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.935±0.002
+    few-shot SimpleShot   K=10 macroF1=0.882±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.662±0.006
+    few-shot kNN-raw      K=10 macroF1=0.867±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.865±0.004
+[done] DoS seed 2 in 40s
+[run] held-out=DoS seed=3
+    MSP              AUROC=0.544 FPR95=0.672 DR@thr=0.007 FARbenign@thr=0.061
+    Energy           AUROC=0.709 FPR95=0.681 DR@thr=0.401 FARbenign@thr=0.059
+    Mahalanobis      AUROC=0.956 FPR95=0.091 DR@thr=0.566 FARbenign@thr=0.049
+    kNN              AUROC=0.980 FPR95=0.073 DR@thr=0.837 FARbenign@thr=0.058
+    MSP-RF           AUROC=0.827 FPR95=0.305 DR@thr=0.011 FARbenign@thr=0.039
+    IsolationForest  AUROC=0.743 FPR95=0.508 DR@thr=0.232 FARbenign@thr=0.060
+    OCSVM            AUROC=0.848 FPR95=0.523 DR@thr=0.387 FARbenign@thr=0.059
+    Autoencoder      AUROC=0.968 FPR95=0.115 DR@thr=0.803 FARbenign@thr=0.057
+    ProtoNet         AUROC=0.870 FPR95=0.347 DR@thr=0.338 FARbenign@thr=0.065
+    Siamese          AUROC=0.678 FPR95=0.749 DR@thr=0.158 FARbenign@thr=0.074
+    few-shot ProtoNet     K=1  macroF1=0.654±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.631±0.006
+    few-shot SimpleShot   K=1  macroF1=0.630±0.005
+    few-shot ProtoNet-raw K=1  macroF1=0.535±0.007
+    few-shot kNN-raw      K=1  macroF1=0.535±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.538±0.007
+    few-shot ProtoNet     K=5  macroF1=0.725±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.735±0.004
+    few-shot SimpleShot   K=5  macroF1=0.717±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.638±0.006
+    few-shot kNN-raw      K=5  macroF1=0.728±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.735±0.005
+    few-shot ProtoNet     K=10 macroF1=0.752±0.005
+    few-shot Siamese-kNN  K=10 macroF1=0.761±0.004
+    few-shot SimpleShot   K=10 macroF1=0.736±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.670±0.006
+    few-shot kNN-raw      K=10 macroF1=0.769±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.774±0.004
+[done] DoS seed 3 in 43s
+[run] held-out=DoS seed=4
+    MSP              AUROC=0.561 FPR95=0.778 DR@thr=0.059 FARbenign@thr=0.061
+    Energy           AUROC=0.933 FPR95=0.181 DR@thr=0.556 FARbenign@thr=0.056
+    Mahalanobis      AUROC=0.983 FPR95=0.090 DR@thr=0.852 FARbenign@thr=0.050
+    kNN              AUROC=0.994 FPR95=0.024 DR@thr=0.996 FARbenign@thr=0.062
+    MSP-RF           AUROC=0.861 FPR95=0.240 DR@thr=0.050 FARbenign@thr=0.040
+    IsolationForest  AUROC=0.804 FPR95=0.425 DR@thr=0.250 FARbenign@thr=0.050
+    OCSVM            AUROC=0.858 FPR95=0.530 DR@thr=0.467 FARbenign@thr=0.055
+    Autoencoder      AUROC=0.969 FPR95=0.116 DR@thr=0.803 FARbenign@thr=0.052
+    ProtoNet         AUROC=0.977 FPR95=0.079 DR@thr=0.868 FARbenign@thr=0.059
+    Siamese          AUROC=0.887 FPR95=0.546 DR@thr=0.639 FARbenign@thr=0.059
+    few-shot ProtoNet     K=1  macroF1=0.577±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.615±0.007
+    few-shot SimpleShot   K=1  macroF1=0.562±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.422±0.007
+    few-shot kNN-raw      K=1  macroF1=0.422±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.423±0.007
+    few-shot ProtoNet     K=5  macroF1=0.571±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.708±0.005
+    few-shot SimpleShot   K=5  macroF1=0.703±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.500±0.007
+    few-shot kNN-raw      K=5  macroF1=0.641±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.628±0.006
+    few-shot ProtoNet     K=10 macroF1=0.568±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.745±0.004
+    few-shot SimpleShot   K=10 macroF1=0.733±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.522±0.007
+    few-shot kNN-raw      K=10 macroF1=0.705±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.699±0.005
+[done] DoS seed 4 in 45s
+[run] held-out=Infiltration seed=0
+    MSP              AUROC=0.726 FPR95=0.706 DR@thr=0.115 FARbenign@thr=0.079
+    Energy           AUROC=0.751 FPR95=0.664 DR@thr=0.170 FARbenign@thr=0.113
+    Mahalanobis      AUROC=0.561 FPR95=0.841 DR@thr=0.123 FARbenign@thr=0.065
+    kNN              AUROC=0.665 FPR95=0.955 DR@thr=0.169 FARbenign@thr=0.097
+    MSP-RF           AUROC=0.564 FPR95=1.000 DR@thr=0.162 FARbenign@thr=0.046
+    IsolationForest  AUROC=0.708 FPR95=0.831 DR@thr=0.151 FARbenign@thr=0.084
+    OCSVM            AUROC=0.528 FPR95=0.951 DR@thr=0.143 FARbenign@thr=0.070
+    Autoencoder      AUROC=0.725 FPR95=0.643 DR@thr=0.172 FARbenign@thr=0.092
+    ProtoNet         AUROC=0.744 FPR95=0.517 DR@thr=0.095 FARbenign@thr=0.110
+    Siamese          AUROC=0.736 FPR95=0.541 DR@thr=0.159 FARbenign@thr=0.102
+    few-shot ProtoNet     K=1  macroF1=0.594±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.627±0.006
+    few-shot SimpleShot   K=1  macroF1=0.612±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.414±0.007
+    few-shot kNN-raw      K=1  macroF1=0.414±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.413±0.007
+    few-shot ProtoNet     K=5  macroF1=0.720±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.763±0.004
+    few-shot SimpleShot   K=5  macroF1=0.756±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.499±0.007
+    few-shot kNN-raw      K=5  macroF1=0.639±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.632±0.005
+    few-shot ProtoNet     K=10 macroF1=0.732±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.789±0.004
+    few-shot SimpleShot   K=10 macroF1=0.778±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.526±0.007
+    few-shot kNN-raw      K=10 macroF1=0.708±0.005
+    few-shot LogReg-raw   K=10 macroF1=0.701±0.005
+[done] Infiltration seed 0 in 67s
+[run] held-out=Infiltration seed=1
+    MSP              AUROC=0.641 FPR95=0.644 DR@thr=0.132 FARbenign@thr=0.063
+    Energy           AUROC=0.705 FPR95=0.571 DR@thr=0.150 FARbenign@thr=0.092
+    Mahalanobis      AUROC=0.581 FPR95=0.828 DR@thr=0.144 FARbenign@thr=0.071
+    kNN              AUROC=0.660 FPR95=0.905 DR@thr=0.137 FARbenign@thr=0.089
+    MSP-RF           AUROC=0.564 FPR95=1.000 DR@thr=0.168 FARbenign@thr=0.051
+    IsolationForest  AUROC=0.693 FPR95=0.863 DR@thr=0.119 FARbenign@thr=0.064
+    OCSVM            AUROC=0.546 FPR95=0.956 DR@thr=0.130 FARbenign@thr=0.067
+    Autoencoder      AUROC=0.699 FPR95=0.697 DR@thr=0.206 FARbenign@thr=0.090
+    ProtoNet         AUROC=0.657 FPR95=0.652 DR@thr=0.113 FARbenign@thr=0.079
+    Siamese          AUROC=0.697 FPR95=0.575 DR@thr=0.138 FARbenign@thr=0.092
+    few-shot ProtoNet     K=1  macroF1=0.620±0.005
+    few-shot Siamese-kNN  K=1  macroF1=0.660±0.005
+    few-shot SimpleShot   K=1  macroF1=0.615±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.395±0.007
+    few-shot kNN-raw      K=1  macroF1=0.395±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.400±0.007
+    few-shot ProtoNet     K=5  macroF1=0.731±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.764±0.004
+    few-shot SimpleShot   K=5  macroF1=0.757±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.490±0.006
+    few-shot kNN-raw      K=5  macroF1=0.622±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.626±0.005
+    few-shot ProtoNet     K=10 macroF1=0.737±0.003
+    few-shot Siamese-kNN  K=10 macroF1=0.784±0.004
+    few-shot SimpleShot   K=10 macroF1=0.777±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.516±0.006
+    few-shot kNN-raw      K=10 macroF1=0.694±0.005
+    few-shot LogReg-raw   K=10 macroF1=0.693±0.005
+[done] Infiltration seed 1 in 64s
+[run] held-out=Infiltration seed=2
+    MSP              AUROC=0.568 FPR95=0.973 DR@thr=0.086 FARbenign@thr=0.061
+    Energy           AUROC=0.587 FPR95=0.954 DR@thr=0.088 FARbenign@thr=0.061
+    Mahalanobis      AUROC=0.549 FPR95=0.838 DR@thr=0.124 FARbenign@thr=0.057
+    kNN              AUROC=0.579 FPR95=0.793 DR@thr=0.108 FARbenign@thr=0.063
+    MSP-RF           AUROC=0.557 FPR95=1.000 DR@thr=0.145 FARbenign@thr=0.036
+    IsolationForest  AUROC=0.637 FPR95=0.888 DR@thr=0.104 FARbenign@thr=0.062
+    OCSVM            AUROC=0.533 FPR95=0.951 DR@thr=0.120 FARbenign@thr=0.064
+    Autoencoder      AUROC=0.649 FPR95=0.766 DR@thr=0.144 FARbenign@thr=0.060
+    ProtoNet         AUROC=0.606 FPR95=0.710 DR@thr=0.105 FARbenign@thr=0.057
+    Siamese          AUROC=0.570 FPR95=0.814 DR@thr=0.100 FARbenign@thr=0.060
+    few-shot ProtoNet     K=1  macroF1=0.736±0.005
+    few-shot Siamese-kNN  K=1  macroF1=0.760±0.004
+    few-shot SimpleShot   K=1  macroF1=0.703±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.521±0.007
+    few-shot kNN-raw      K=1  macroF1=0.521±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.520±0.007
+    few-shot ProtoNet     K=5  macroF1=0.761±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.787±0.003
+    few-shot SimpleShot   K=5  macroF1=0.779±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.592±0.006
+    few-shot kNN-raw      K=5  macroF1=0.685±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.672±0.005
+    few-shot ProtoNet     K=10 macroF1=0.755±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.798±0.003
+    few-shot SimpleShot   K=10 macroF1=0.795±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.617±0.006
+    few-shot kNN-raw      K=10 macroF1=0.736±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.727±0.004
+[done] Infiltration seed 2 in 40s
+[run] held-out=Infiltration seed=3
+    MSP              AUROC=0.681 FPR95=0.716 DR@thr=0.082 FARbenign@thr=0.089
+    Energy           AUROC=0.682 FPR95=0.688 DR@thr=0.099 FARbenign@thr=0.100
+    Mahalanobis      AUROC=0.682 FPR95=0.817 DR@thr=0.141 FARbenign@thr=0.077
+    kNN              AUROC=0.747 FPR95=0.936 DR@thr=0.180 FARbenign@thr=0.109
+    MSP-RF           AUROC=0.553 FPR95=1.000 DR@thr=0.129 FARbenign@thr=0.031
+    IsolationForest  AUROC=0.696 FPR95=0.846 DR@thr=0.153 FARbenign@thr=0.085
+    OCSVM            AUROC=0.518 FPR95=0.959 DR@thr=0.141 FARbenign@thr=0.076
+    Autoencoder      AUROC=0.733 FPR95=0.627 DR@thr=0.212 FARbenign@thr=0.103
+    ProtoNet         AUROC=0.671 FPR95=0.612 DR@thr=0.013 FARbenign@thr=0.004
+    Siamese          AUROC=0.696 FPR95=0.584 DR@thr=0.134 FARbenign@thr=0.080
+    few-shot ProtoNet     K=1  macroF1=0.682±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.662±0.005
+    few-shot SimpleShot   K=1  macroF1=0.712±0.004
+    few-shot ProtoNet-raw K=1  macroF1=0.531±0.007
+    few-shot kNN-raw      K=1  macroF1=0.531±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.536±0.007
+    few-shot ProtoNet     K=5  macroF1=0.789±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.777±0.004
+    few-shot SimpleShot   K=5  macroF1=0.803±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.636±0.006
+    few-shot kNN-raw      K=5  macroF1=0.721±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.732±0.005
+    few-shot ProtoNet     K=10 macroF1=0.785±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.803±0.003
+    few-shot SimpleShot   K=10 macroF1=0.813±0.003
+    few-shot ProtoNet-raw K=10 macroF1=0.656±0.006
+    few-shot kNN-raw      K=10 macroF1=0.768±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.774±0.004
+[done] Infiltration seed 3 in 65s
+[run] held-out=Infiltration seed=4
+    MSP              AUROC=0.682 FPR95=0.717 DR@thr=0.076 FARbenign@thr=0.099
+    Energy           AUROC=0.702 FPR95=0.675 DR@thr=0.080 FARbenign@thr=0.110
+    Mahalanobis      AUROC=0.594 FPR95=0.795 DR@thr=0.124 FARbenign@thr=0.069
+    kNN              AUROC=0.642 FPR95=1.000 DR@thr=0.175 FARbenign@thr=0.098
+    MSP-RF           AUROC=0.564 FPR95=1.000 DR@thr=0.160 FARbenign@thr=0.045
+    IsolationForest  AUROC=0.712 FPR95=0.859 DR@thr=0.156 FARbenign@thr=0.081
+    OCSVM            AUROC=0.525 FPR95=0.955 DR@thr=0.146 FARbenign@thr=0.075
+    Autoencoder      AUROC=0.720 FPR95=0.634 DR@thr=0.214 FARbenign@thr=0.098
+    ProtoNet         AUROC=0.679 FPR95=0.553 DR@thr=0.059 FARbenign@thr=0.022
+    Siamese          AUROC=0.708 FPR95=0.531 DR@thr=0.102 FARbenign@thr=0.095
+    few-shot ProtoNet     K=1  macroF1=0.606±0.007
+    few-shot Siamese-kNN  K=1  macroF1=0.683±0.006
+    few-shot SimpleShot   K=1  macroF1=0.602±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.416±0.007
+    few-shot kNN-raw      K=1  macroF1=0.416±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.416±0.007
+    few-shot ProtoNet     K=5  macroF1=0.741±0.004
+    few-shot Siamese-kNN  K=5  macroF1=0.764±0.004
+    few-shot SimpleShot   K=5  macroF1=0.745±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.507±0.006
+    few-shot kNN-raw      K=5  macroF1=0.635±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.627±0.005
+    few-shot ProtoNet     K=10 macroF1=0.737±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.785±0.003
+    few-shot SimpleShot   K=10 macroF1=0.767±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.538±0.007
+    few-shot kNN-raw      K=10 macroF1=0.703±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.702±0.005
+[done] Infiltration seed 4 in 66s
+[run] held-out=WebAttack seed=0
+    MSP              AUROC=0.700 FPR95=0.473 DR@thr=0.072 FARbenign@thr=0.103
+    Energy           AUROC=0.750 FPR95=0.544 DR@thr=0.343 FARbenign@thr=0.095
+    Mahalanobis      AUROC=0.966 FPR95=0.078 DR@thr=0.719 FARbenign@thr=0.055
+    kNN              AUROC=0.857 FPR95=0.737 DR@thr=0.713 FARbenign@thr=0.100
+    MSP-RF           AUROC=0.891 FPR95=0.293 DR@thr=0.373 FARbenign@thr=0.073
+    IsolationForest  AUROC=0.735 FPR95=0.858 DR@thr=0.304 FARbenign@thr=0.066
+    OCSVM            AUROC=0.715 FPR95=0.846 DR@thr=0.419 FARbenign@thr=0.066
+    Autoencoder      AUROC=0.973 FPR95=0.119 DR@thr=0.796 FARbenign@thr=0.081
+    ProtoNet         AUROC=0.767 FPR95=0.540 DR@thr=0.264 FARbenign@thr=0.042
+    Siamese          AUROC=0.809 FPR95=0.517 DR@thr=0.353 FARbenign@thr=0.100
+    few-shot ProtoNet     K=1  macroF1=0.499±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.510±0.007
+    few-shot SimpleShot   K=1  macroF1=0.561±0.006
+    few-shot ProtoNet-raw K=1  macroF1=0.419±0.007
+    few-shot kNN-raw      K=1  macroF1=0.419±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.421±0.007
+    few-shot ProtoNet     K=5  macroF1=0.602±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.671±0.005
+    few-shot SimpleShot   K=5  macroF1=0.708±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.509±0.007
+    few-shot kNN-raw      K=5  macroF1=0.644±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.636±0.005
+    few-shot ProtoNet     K=10 macroF1=0.613±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.720±0.004
+    few-shot SimpleShot   K=10 macroF1=0.730±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.536±0.007
+    few-shot kNN-raw      K=10 macroF1=0.708±0.005
+    few-shot LogReg-raw   K=10 macroF1=0.704±0.004
+[done] WebAttack seed 0 in 65s
+[run] held-out=WebAttack seed=1
+    MSP              AUROC=0.678 FPR95=0.584 DR@thr=0.051 FARbenign@thr=0.100
+    Energy           AUROC=0.699 FPR95=0.561 DR@thr=0.158 FARbenign@thr=0.099
+    Mahalanobis      AUROC=0.963 FPR95=0.107 DR@thr=0.747 FARbenign@thr=0.057
+    kNN              AUROC=0.851 FPR95=0.689 DR@thr=0.601 FARbenign@thr=0.096
+    MSP-RF           AUROC=0.863 FPR95=0.313 DR@thr=0.149 FARbenign@thr=0.067
+    IsolationForest  AUROC=0.761 FPR95=0.816 DR@thr=0.363 FARbenign@thr=0.053
+    OCSVM            AUROC=0.739 FPR95=0.833 DR@thr=0.364 FARbenign@thr=0.055
+    Autoencoder      AUROC=0.973 FPR95=0.108 DR@thr=0.849 FARbenign@thr=0.073
+    ProtoNet         AUROC=0.773 FPR95=0.445 DR@thr=0.108 FARbenign@thr=0.008
+    Siamese          AUROC=0.692 FPR95=0.571 DR@thr=0.273 FARbenign@thr=0.094
+    few-shot ProtoNet     K=1  macroF1=0.508±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.550±0.006
+    few-shot SimpleShot   K=1  macroF1=0.555±0.007
+    few-shot ProtoNet-raw K=1  macroF1=0.403±0.008
+    few-shot kNN-raw      K=1  macroF1=0.403±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.408±0.008
+    few-shot ProtoNet     K=5  macroF1=0.598±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.675±0.004
+    few-shot SimpleShot   K=5  macroF1=0.708±0.006
+    few-shot ProtoNet-raw K=5  macroF1=0.495±0.007
+    few-shot kNN-raw      K=5  macroF1=0.621±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.625±0.006
+    few-shot ProtoNet     K=10 macroF1=0.588±0.006
+    few-shot Siamese-kNN  K=10 macroF1=0.698±0.004
+    few-shot SimpleShot   K=10 macroF1=0.733±0.005
+    few-shot ProtoNet-raw K=10 macroF1=0.527±0.007
+    few-shot kNN-raw      K=10 macroF1=0.694±0.005
+    few-shot LogReg-raw   K=10 macroF1=0.694±0.005
+[done] WebAttack seed 1 in 61s
+[run] held-out=WebAttack seed=2
+    MSP              AUROC=0.587 FPR95=0.616 DR@thr=0.009 FARbenign@thr=0.060
+    Energy           AUROC=0.575 FPR95=0.673 DR@thr=0.003 FARbenign@thr=0.058
+    Mahalanobis      AUROC=0.952 FPR95=0.145 DR@thr=0.707 FARbenign@thr=0.051
+    kNN              AUROC=0.814 FPR95=0.665 DR@thr=0.533 FARbenign@thr=0.066
+    MSP-RF           AUROC=0.813 FPR95=0.397 DR@thr=0.089 FARbenign@thr=0.040
+    IsolationForest  AUROC=0.788 FPR95=0.617 DR@thr=0.459 FARbenign@thr=0.054
+    OCSVM            AUROC=0.790 FPR95=0.766 DR@thr=0.378 FARbenign@thr=0.054
+    Autoencoder      AUROC=0.956 FPR95=0.182 DR@thr=0.665 FARbenign@thr=0.054
+    ProtoNet         AUROC=0.790 FPR95=0.507 DR@thr=0.238 FARbenign@thr=0.067
+    Siamese          AUROC=0.599 FPR95=0.859 DR@thr=0.134 FARbenign@thr=0.057
+    few-shot ProtoNet     K=1  macroF1=0.624±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.604±0.005
+    few-shot SimpleShot   K=1  macroF1=0.626±0.005
+    few-shot ProtoNet-raw K=1  macroF1=0.529±0.008
+    few-shot kNN-raw      K=1  macroF1=0.529±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.529±0.008
+    few-shot ProtoNet     K=5  macroF1=0.657±0.005
+    few-shot Siamese-kNN  K=5  macroF1=0.678±0.004
+    few-shot SimpleShot   K=5  macroF1=0.682±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.609±0.006
+    few-shot kNN-raw      K=5  macroF1=0.692±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.683±0.005
+    few-shot ProtoNet     K=10 macroF1=0.668±0.006
+    few-shot Siamese-kNN  K=10 macroF1=0.729±0.004
+    few-shot SimpleShot   K=10 macroF1=0.703±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.628±0.006
+    few-shot kNN-raw      K=10 macroF1=0.740±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.734±0.004
+[done] WebAttack seed 2 in 40s
+[run] held-out=WebAttack seed=3
+    MSP              AUROC=0.824 FPR95=0.689 DR@thr=0.598 FARbenign@thr=0.089
+    Energy           AUROC=0.838 FPR95=0.640 DR@thr=0.582 FARbenign@thr=0.100
+    Mahalanobis      AUROC=0.965 FPR95=0.143 DR@thr=0.779 FARbenign@thr=0.077
+    kNN              AUROC=0.970 FPR95=0.095 DR@thr=0.865 FARbenign@thr=0.103
+    MSP-RF           AUROC=0.834 FPR95=1.000 DR@thr=0.684 FARbenign@thr=0.031
+    IsolationForest  AUROC=0.757 FPR95=0.805 DR@thr=0.363 FARbenign@thr=0.085
+    OCSVM            AUROC=0.759 FPR95=0.831 DR@thr=0.461 FARbenign@thr=0.076
+    Autoencoder      AUROC=0.980 FPR95=0.071 DR@thr=0.873 FARbenign@thr=0.103
+    ProtoNet         AUROC=0.805 FPR95=0.411 DR@thr=0.108 FARbenign@thr=0.004
+    Siamese          AUROC=0.971 FPR95=0.184 DR@thr=0.883 FARbenign@thr=0.080
+    few-shot ProtoNet     K=1  macroF1=0.698±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.681±0.007
+    few-shot SimpleShot   K=1  macroF1=0.731±0.006
+    few-shot ProtoNet-raw K=1  macroF1=0.542±0.008
+    few-shot kNN-raw      K=1  macroF1=0.542±0.008
+    few-shot LogReg-raw   K=1  macroF1=0.541±0.008
+    few-shot ProtoNet     K=5  macroF1=0.773±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.859±0.005
+    few-shot SimpleShot   K=5  macroF1=0.850±0.004
+    few-shot ProtoNet-raw K=5  macroF1=0.645±0.006
+    few-shot kNN-raw      K=5  macroF1=0.783±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.782±0.005
+    few-shot ProtoNet     K=10 macroF1=0.753±0.004
+    few-shot Siamese-kNN  K=10 macroF1=0.910±0.003
+    few-shot SimpleShot   K=10 macroF1=0.873±0.003
+    few-shot ProtoNet-raw K=10 macroF1=0.672±0.005
+    few-shot kNN-raw      K=10 macroF1=0.866±0.004
+    few-shot LogReg-raw   K=10 macroF1=0.866±0.004
+[done] WebAttack seed 3 in 59s
+[run] held-out=WebAttack seed=4
+    MSP              AUROC=0.687 FPR95=0.575 DR@thr=0.032 FARbenign@thr=0.103
+    Energy           AUROC=0.739 FPR95=0.526 DR@thr=0.263 FARbenign@thr=0.103
+    Mahalanobis      AUROC=0.964 FPR95=0.162 DR@thr=0.806 FARbenign@thr=0.049
+    kNN              AUROC=0.902 FPR95=0.616 DR@thr=0.736 FARbenign@thr=0.105
+    MSP-RF           AUROC=0.894 FPR95=0.253 DR@thr=0.189 FARbenign@thr=0.073
+    IsolationForest  AUROC=0.750 FPR95=0.881 DR@thr=0.462 FARbenign@thr=0.067
+    OCSVM            AUROC=0.718 FPR95=0.842 DR@thr=0.359 FARbenign@thr=0.062
+    Autoencoder      AUROC=0.981 FPR95=0.075 DR@thr=0.880 FARbenign@thr=0.085
+    ProtoNet         AUROC=0.868 FPR95=0.546 DR@thr=0.442 FARbenign@thr=0.038
+    Siamese          AUROC=0.820 FPR95=0.540 DR@thr=0.429 FARbenign@thr=0.098
+    few-shot ProtoNet     K=1  macroF1=0.482±0.006
+    few-shot Siamese-kNN  K=1  macroF1=0.545±0.006
+    few-shot SimpleShot   K=1  macroF1=0.574±0.006
+    few-shot ProtoNet-raw K=1  macroF1=0.425±0.007
+    few-shot kNN-raw      K=1  macroF1=0.425±0.007
+    few-shot LogReg-raw   K=1  macroF1=0.426±0.007
+    few-shot ProtoNet     K=5  macroF1=0.624±0.006
+    few-shot Siamese-kNN  K=5  macroF1=0.655±0.005
+    few-shot SimpleShot   K=5  macroF1=0.696±0.005
+    few-shot ProtoNet-raw K=5  macroF1=0.509±0.007
+    few-shot kNN-raw      K=5  macroF1=0.640±0.005
+    few-shot LogReg-raw   K=5  macroF1=0.634±0.006
+    few-shot ProtoNet     K=10 macroF1=0.627±0.006
+    few-shot Siamese-kNN  K=10 macroF1=0.699±0.004
+    few-shot SimpleShot   K=10 macroF1=0.717±0.004
+    few-shot ProtoNet-raw K=10 macroF1=0.538±0.007
+    few-shot kNN-raw      K=10 macroF1=0.707±0.005
+    few-shot LogReg-raw   K=10 macroF1=0.706±0.005
+[done] WebAttack seed 4 in 65s
+tables: T1_detection_summary, T2_auroc_per_family, T2b_sameday_benign_FAR_per_family, T3_fewshot, T4_wilcoxon, T4b_wilcoxon_family_level, T5_friedman_auroc, T6_fold_info
